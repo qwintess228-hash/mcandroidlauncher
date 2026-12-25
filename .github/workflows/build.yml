@@ -30,21 +30,34 @@ jobs:
       - name: Set up Gradle (кэширование сборки)
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # NOTE: android-actions/setup-android@v3 is intentionally NOT used.
+      # Its default package list includes the legacy "tools" SDK package,
+      # which Google removed from the SDK repository, so sdkmanager fails
+      # with "Failed to find package 'tools'" and the whole job dies.
+      # The ubuntu-latest runner image already ships the Android SDK and
+      # cmdline-tools, so configure it in place instead of using that action.
       - name: Install Android SDK packages (platform, build-tools, NDK, CMake)
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager \
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+          if [ -x "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          else
+            SDKMANAGER="$(ls -d "${SDK_ROOT}"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n 1)"
+          fi
+          echo "Using sdkmanager: ${SDKMANAGER}"
+          "${SDKMANAGER}" --version
+          yes | "${SDKMANAGER}" --licenses > /dev/null 2>&1 || true
+          "${SDKMANAGER}" \
             "platform-tools" \
             "platforms;android-34" \
             "build-tools;34.0.0" \
             "ndk;26.3.11579264" \
             "cmake;3.22.1"
-          echo "ANDROID_HOME=${ANDROID_HOME}"
-          ls "${ANDROID_HOME}"
+          echo "ANDROID_HOME=${SDK_ROOT}"
+          ls "${SDK_ROOT}"
 
       - name: Ensure gradlew is executable
         run: chmod +x gradlew
