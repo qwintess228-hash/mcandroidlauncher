@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">McAndroid Launcher</string>
+
+    <string name="home_subtitle">Автономный лаунчер Minecraft Java Edition для Android</string>
+    <string name="home_native_bridge">Нативный мост: %1$s</string>
+
+    <string name="settings_profile_title">Профиль</string>
+    <string name="settings_nickname_label">Никнейм</string>
+    <string name="settings_nickname_counter">%1$d / %2$d</string>
+
+    <string name="settings_ram_title">Выделение ОЗУ</string>
+    <string name="settings_ram_value">%1$d МБ</string>
+    <string name="settings_ram_min">512 МБ</string>
+    <string name="settings_ram_max">8192 МБ</string>
+
+    <string name="install_button">Установить файлы игры</string>
+    <string name="install_button_retry">Повторить установку</string>
+    <string name="install_button_update">Обновить файлы</string>
+    <string name="install_running">Установка…</string>
+
+    <string name="stage_manifest">Загрузка манифеста версий…</string>
+    <string name="stage_profile">Профиль версии: %1$s</string>
+    <string name="stage_client">Скачивание клиента…</string>
+    <string name="stage_libraries">Библиотеки: %1$d из %2$d</string>
+    <string name="stage_asset_index">Индекс ресурсов…</string>
+    <string name="stage_assets">Ресурсы: %1$d из %2$d</string>
+    <string name="stage_logging">Конфигурация логирования…</string>
+
+    <string name="install_detail_bytes">%1$s из %2$s</string>
+    <string name="install_ready">Файлы установлены: %1$s</string>
+    <string name="install_failed">Ошибка установки: %1$s</string>
+
+    <string name="runtime_button">Установить среду выполнения (JRE + библиотеки)</string>
+    <string name="runtime_button_retry">Повторить установку среды</string>
+    <string name="runtime_button_update">Обновить среду выполнения</string>
+    <string name="runtime_running">Установка среды…</string>
+
+    <string name="runtime_stage_manifest">Манифест рантаймов…</string>
+    <string name="runtime_stage_download">%1$s: %2$s из %3$s</string>
+    <string name="runtime_stage_download_raw">Загрузка: %1$s</string>
+    <string name="runtime_stage_extract">Распаковка %1$s: %2$d файлов</string>
+
+    <string name="runtime_ready">Среда готова: %1$s</string>
+    <string name="runtime_failed">Ошибка среды: %1$s</string>
+
+    <string name="version_title">Версия игры</string>
+    <string name="version_latest_row">Latest release</string>
+    <string name="version_latest_hint">Последний стабильный релиз Mojang</string>
+    <string name="version_installed_badge">Установлена</string>
+    <string name="version_not_installed">Не установлена</string>
+    <string name="version_pick">Выбрать версию</string>
+    <string name="version_picker_title">Выбор версии</string>
+    <string name="version_picker_close">Закрыть</string>
+    <string name="version_section_installed">Установленные</string>
+    <string name="version_section_available">Доступные (манифест Mojang)</string>
+    <string name="version_type_release">релиз</string>
+    <string name="version_type_snapshot">снимок</string>
+    <string name="version_type_old">старая версия</string>
+    <string name="version_no_jar">нет client.jar</string>
+
+    <string name="game_title">Игра</string>
+    <string name="game_launch">Запустить игру</string>
+    <string name="game_launch_hint">Нужны установленные файлы игры и JRE</string>
+    <string name="game_stop">Остановить игру</string>
+</resources>

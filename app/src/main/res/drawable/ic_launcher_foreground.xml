@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Изометрический блок: верхняя грань (трава) -->
+    <path
+        android:fillColor="#FF8BC34A"
+        android:pathData="M54,26 L76,39 L54,52 L32,39 Z" />
+
+    <!-- Левая грань (земля, тень) -->
+    <path
+        android:fillColor="#FF4E342E"
+        android:pathData="M32,39 L54,52 L54,78 L32,65 Z" />
+
+    <!-- Правая грань (земля) -->
+    <path
+        android:fillColor="#FF6D4C41"
+        android:pathData="M54,52 L76,39 L76,65 L54,78 Z" />
+
+</vector>
